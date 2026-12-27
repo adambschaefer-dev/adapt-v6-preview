@@ -733,3 +733,301 @@ body.reduced-motion .v6-holo-card::after { animation: none !important; }
 footer.site-footer {
   padding-bottom: 88px !important;
 }
+
+/* ==========================================================================
+   ADAPT 6.0 — Inner App Tabs Redesign
+   (Home HQ, Quests, Face Mosaic, Focus Timer, Adaptation Engine, 90-Day Map)
+   ========================================================================== */
+
+/* Smooth Apple-style crossfade + blur reveal on tab switch */
+.app-tab:not(.hidden) {
+  animation: v6-tab-in 0.42s var(--v6-ease) both;
+}
+@keyframes v6-tab-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+/* Give app main view breathing room above unified dock */
+#app-view.app-main {
+  padding-top: 26px !important;
+  padding-bottom: 148px !important;
+}
+
+/* Frosted obsidian sub-nav & mobile bottom bar */
+.app-subnav {
+  background: rgba(5, 8, 15, 0.78) !important;
+  backdrop-filter: blur(22px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.subnav-pill {
+  transition: all 0.25s var(--v6-ease) !important;
+}
+.subnav-pill.active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(99, 102, 241, 0.2)) !important;
+  border-color: rgba(0, 212, 255, 0.5) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.16);
+}
+.bottom-nav {
+  background: rgba(5, 8, 15, 0.88) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ---------- 1. Home HQ Redesign ---------- */
+.hq-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px !important;
+  padding: 28px !important;
+  background:
+    radial-gradient(ellipse 60% 80% at 92% 18%, rgba(0, 212, 255, 0.18), transparent 62%),
+    radial-gradient(ellipse 55% 70% at 8% 90%, rgba(168, 85, 247, 0.14), transparent 64%),
+    linear-gradient(160deg, rgba(16, 22, 38, 0.9), rgba(6, 9, 17, 0.96)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 24px 60px rgba(0, 0, 0, 0.55) !important;
+}
+
+.stat-mini {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  background: linear-gradient(160deg, rgba(16, 23, 38, 0.78), rgba(7, 10, 18, 0.92)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.28s var(--v6-ease), border-color 0.28s ease !important;
+}
+.stat-mini:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 212, 255, 0.4) !important;
+}
+.stat-mini .val {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.65rem !important;
+  background: linear-gradient(110deg, #ffffff, #bae6fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.avatar-stage {
+  border-radius: 22px !important;
+  border: 1px solid rgba(0, 212, 255, 0.28) !important;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(0, 212, 255, 0.18), rgba(15, 23, 42, 0.65) 55%, #04060b 88%) !important;
+  box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.12), 0 18px 46px rgba(0, 0, 0, 0.5) !important;
+}
+
+.home-play-strip .card,
+.home-play-strip .card-elevated {
+  border-radius: 22px !important;
+  transition: transform 0.3s var(--v6-ease), border-color 0.3s ease !important;
+}
+.home-play-strip .card:hover,
+.home-play-strip .card-elevated:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 212, 255, 0.42) !important;
+}
+
+.xp-bar-track {
+  height: 10px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.xp-bar-fill {
+  background: linear-gradient(90deg, #00d4ff 0%, #6366f1 60%, #a855f7 100%) !important;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.6) !important;
+}
+
+/* ---------- 2. Quests Redesign ---------- */
+.quest-row {
+  position: relative;
+  border-radius: 16px !important;
+  padding: 15px 16px !important;
+  background: linear-gradient(155deg, rgba(14, 20, 34, 0.86), rgba(7, 10, 18, 0.94)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 10px 26px rgba(0, 0, 0, 0.32);
+  transition: transform 0.25s var(--v6-ease), border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+.quest-row:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 212, 255, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 212, 255, 0.08);
+}
+.quest-row.completed {
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  background: linear-gradient(155deg, rgba(16, 42, 36, 0.55), rgba(7, 16, 18, 0.88)) !important;
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.1);
+}
+.quest-check-btn {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  border: 2px solid rgba(0, 212, 255, 0.45) !important;
+  background: rgba(0, 212, 255, 0.06) !important;
+  transition: transform 0.2s var(--v6-ease), background 0.22s ease, box-shadow 0.25s ease !important;
+}
+.quest-check-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.45);
+}
+.quest-check-btn.done {
+  background: linear-gradient(135deg, #34d399, #00d4ff) !important;
+  border-color: #6ee7b7 !important;
+  color: #04060b !important;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.55) !important;
+}
+
+/* ---------- 3. Face Mosaic Redesign ---------- */
+.mosaic-level-pill {
+  padding: 10px 18px !important;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.14), rgba(168, 85, 247, 0.2)) !important;
+  border: 1px solid rgba(0, 212, 255, 0.45) !important;
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.16);
+}
+
+.mosaic-board-wrap {
+  position: relative;
+  padding: 14px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.12), rgba(7, 10, 18, 0.92) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.mosaic-board {
+  gap: 5px !important;
+  padding: 5px !important;
+  border-radius: 18px !important;
+  background: #03050a !important;
+  border: 1px solid rgba(0, 212, 255, 0.28) !important;
+  box-shadow: 0 0 38px rgba(0, 212, 255, 0.12);
+}
+.mosaic-board.is-complete {
+  box-shadow: 0 0 0 2px #fbbf24, 0 0 56px rgba(251, 191, 36, 0.42), 0 0 90px rgba(0, 212, 255, 0.22) !important;
+}
+.mosaic-piece {
+  border-radius: 10px !important;
+  transition: transform 0.28s var(--v6-ease), filter 0.35s ease, box-shadow 0.3s ease !important;
+}
+.mosaic-piece.is-locked:hover {
+  transform: scale(1.03);
+  filter: brightness(0.76) saturate(0.95) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.35);
+}
+.mosaic-piece.is-selected {
+  outline: 2.5px solid #00d4ff !important;
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.55) !important;
+}
+.mosaic-goal {
+  border-radius: 16px !important;
+  padding: 13px 14px !important;
+  background: linear-gradient(155deg, rgba(14, 20, 34, 0.85), rgba(7, 10, 18, 0.94)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: transform 0.24s var(--v6-ease), border-color 0.24s ease !important;
+}
+.mosaic-goal.is-selected {
+  border-color: rgba(0, 212, 255, 0.65) !important;
+  background: linear-gradient(155deg, rgba(0, 212, 255, 0.16), rgba(99, 102, 241, 0.14)) !important;
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.16);
+}
+.mosaic-mini-thumb {
+  border-radius: 14px !important;
+  border: 1px solid rgba(0, 212, 255, 0.42) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.18);
+}
+
+/* ---------- 4. Focus Timer Redesign ---------- */
+#tab-focus .card-elevated {
+  border-radius: 28px !important;
+  padding: 32px 24px !important;
+  border: 1px solid rgba(0, 212, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 28px 70px rgba(0, 0, 0, 0.62),
+    0 0 60px rgba(0, 212, 255, 0.08) !important;
+}
+.focus-ring-wrap {
+  width: 274px !important;
+  height: 274px !important;
+  filter: drop-shadow(0 0 26px rgba(0, 212, 255, 0.28));
+}
+.focus-ring-wrap svg {
+  overflow: visible;
+}
+#focus-ring-progress,
+#fs-focus-ring {
+  filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.75));
+  transition: stroke-dashoffset 0.55s var(--v6-ease) !important;
+}
+.focus-time {
+  font-size: 3.35rem !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.02em !important;
+  background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.focus-env-midnight {
+  background: radial-gradient(circle at 50% 38%, rgba(0, 212, 255, 0.2), rgba(7, 11, 22, 0.96) 62%, #03050a 100%) !important;
+}
+.focus-env-violet {
+  background: radial-gradient(circle at 50% 38%, rgba(168, 85, 247, 0.24), rgba(14, 10, 28, 0.96) 62%, #040309 100%) !important;
+}
+.focus-env-forest {
+  background: radial-gradient(circle at 50% 38%, rgba(52, 211, 153, 0.2), rgba(6, 20, 18, 0.96) 62%, #030807 100%) !important;
+}
+.focus-env-ember {
+  background: radial-gradient(circle at 50% 38%, rgba(251, 191, 36, 0.2), rgba(24, 13, 8, 0.96) 62%, #080403 100%) !important;
+}
+.chip {
+  transition: transform 0.2s var(--v6-ease), border-color 0.22s ease, background 0.22s ease !important;
+}
+.chip.selected, .chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.22), rgba(99, 102, 241, 0.22)) !important;
+  border-color: rgba(0, 212, 255, 0.65) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.2);
+}
+
+/* ---------- 5. Adaptation Engine, Play & 90-Day Map Polish ---------- */
+.puzzle-step-btn {
+  border-radius: 16px !important;
+  background: rgba(12, 18, 30, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  transition: transform 0.22s var(--v6-ease), border-color 0.22s ease, box-shadow 0.25s ease !important;
+}
+.puzzle-step-btn.active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(99, 102, 241, 0.22)) !important;
+  border-color: #00d4ff !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 22px rgba(0, 212, 255, 0.22);
+}
+.low-energy-banner {
+  border-radius: 18px !important;
+  background: linear-gradient(110deg, rgba(52, 211, 153, 0.14), rgba(0, 212, 255, 0.09)) !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+}
+.play-card, .play-hero {
+  border-radius: 22px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-tab:not(.hidden) { animation: none !important; }
+}
+body.reduced-motion .app-tab:not(.hidden) { animation: none !important; }

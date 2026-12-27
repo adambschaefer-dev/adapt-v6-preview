@@ -151,12 +151,39 @@
     new MutationObserver(sync).observe(appView, { attributes: true, attributeFilter: ['class'] });
   }
 
+  function initInnerAppPolish() {
+    // Trigger subtle expanding sigil + crisp chime when a Quest is checked off inside Quests/Home
+    document.addEventListener('click', (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('.quest-check-btn:not(.done), [data-dpq]') : null;
+      if (target) {
+        if (window.ADAPT_V6_AUDIO) window.ADAPT_V6_AUDIO.snap();
+        triggerSigilBurst();
+        return;
+      }
+      const tabBtn = e.target && e.target.closest ? e.target.closest('[data-app-tab], [data-open-tab]') : null;
+      if (tabBtn && window.ADAPT_V6_AUDIO) {
+        window.ADAPT_V6_AUDIO.click();
+      }
+    });
+
+    // Cursor spotlight across inner app cards too
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target && e.target.closest
+        ? e.target.closest('.v6-glass, .stat-mini, .quest-row, .mosaic-goal')
+        : null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
+
   function init() {
     ensureAmbientNodes();
     initReveals();
-    initSpecularSpotlight();
     initScrollEffects();
     observeAppMode();
+    initInnerAppPolish();
   }
 
   window.ADAPT_V6_MOTION = { triggerSigilBurst, animateNumber };

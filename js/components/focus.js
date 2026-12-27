@@ -78,6 +78,8 @@ function completeSession(onReward) {
       meta: { minutes: mins }
     });
     playSound('levelup', s.settings.sounds);
+    if (window.ADAPT_V6_AUDIO) window.ADAPT_V6_AUDIO.levelUp();
+    if (window.ADAPT_V6_MOTION) window.ADAPT_V6_MOTION.triggerSigilBurst();
     const mosaicResult = completeNextMosaicPiece(`${mins}-min focus`);
     summary = `Completed ${mins}-minute focus block (+${res.xpDelta} XP).`;
     if (mosaicResult) {
